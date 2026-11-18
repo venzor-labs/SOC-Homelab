@@ -2,40 +2,40 @@
 
 ## Project Overview
 
-This project documents the development of a virtualized Security Operations Center (SOC) environment using Proxmox VE and Wazuh.
+This project documents the design, deployment, and ongoing development of a virtualized Security Operations Center (SOC) homelab using Proxmox VE and Wazuh.
 
-The goal is to gain hands-on experience in security monitoring, threat detection, alert triage, incident investigation, and security operations.
+The objective is to develop hands-on experience in security monitoring, threat detection, alert triage, incident investigation, and security operations.
 
-The lab will simulate real-world security events in a controlled environment, allowing me to investigate alerts, analyze security logs, and document findings using industry-standard practices.
+The lab is designed to simulate security events in a controlled environment, providing opportunities to analyze logs, investigate suspicious activity, and document findings using industry-standard security practices.
 
 ## Project Objectives
 
 - Deploy and configure Wazuh as a SIEM/XDR platform.
 - Monitor Windows and Linux endpoints.
 - Collect and analyze security event logs.
-- Simulate suspicious activity in an isolated environment.
+- Simulate suspicious activity in a controlled environment.
 - Investigate alerts and identify potential security threats.
 - Map relevant findings to the MITRE ATT&CK framework.
-- Document investigations and remediation recommendations.
-- Explore security automation using Python.
+- Document investigation findings and remediation recommendations.
+- Develop security automation skills using Python.
 
 ## Technologies
 
 | Technology | Purpose |
 |---|---|
-| Proxmox VE | Virtualization platform |
-| Wazuh | Security monitoring and alert detection |
-| Ubuntu Server | Hosting the Wazuh platform |
-| Windows / Linux | Monitored endpoints |
-| Wireshark | Network traffic analysis |
-| Python | Security automation |
-| MITRE ATT&CK | Threat classification and investigation |
+| Proxmox VE 9.1.4 | Virtualization platform |
+| Wazuh 4.14.10 | Security monitoring and threat detection |
+| Wazuh Virtual Appliance | Preconfigured SIEM deployment |
+| Windows / Linux | Planned monitored endpoints |
+| Wireshark | Planned network traffic analysis |
+| Python | Planned security automation |
+| MITRE ATT&CK | Planned threat classification and investigation |
 
 ## Project Phases
 
-- [ ] Phase 1: Planning and environment assessment
-- [ ] Phase 2: Virtual infrastructure deployment
-- [ ] Phase 3: Wazuh installation and configuration
+- [x] Phase 1: Planning and environment assessment
+- [x] Phase 2: Initial virtual infrastructure deployment
+- [x] Phase 3: Wazuh appliance installation and initial dashboard access
 - [ ] Phase 4: Endpoint monitoring and log collection
 - [ ] Phase 5: Security event simulation
 - [ ] Phase 6: Alert triage and incident investigation
@@ -43,14 +43,42 @@ The lab will simulate real-world security events in a controlled environment, al
 
 ## Current Status
 
-**Phase 1 — Planning and Environment Assessment**
+**Phase 4 — Endpoint Monitoring and Log Collection (Next)**
 
-The existing Proxmox infrastructure will be evaluated to determine available hardware resources and network requirements before deployment.
+### Completed Milestones
 
-## Documentation
+- Deployed the Wazuh 4.14.10 virtual appliance on Proxmox VE.
+- Imported and configured the virtual appliance disk.
+- Configured virtual machine boot settings.
+- Successfully booted the Wazuh appliance.
+- Established access to the Wazuh web dashboard.
+- Captured screenshots documenting the deployment process.
 
-As the project progresses, this repository will include architecture diagrams, deployment procedures, troubleshooting notes, screenshots, and incident investigation reports.
+### Upcoming Tasks
+
+- Verify Wazuh manager, indexer, and dashboard service health.
+- Deploy and configure a Windows or Linux test endpoint.
+- Install and enroll the Wazuh agent.
+- Verify security log collection.
+- Generate controlled security events.
+- Investigate alerts and document findings.
+
+## Deployment Documentation
+
+### Wazuh Deployment on Proxmox VE
+
+The Wazuh deployment documentation covers the initial installation and configuration of the virtual appliance, including disk import, virtual machine configuration, appliance startup, and dashboard connectivity.
+
+**[View Wazuh Deployment Walkthrough](WAZUH-DEPLOYMENT.md)**
+
+Additional documentation will be added as endpoint monitoring and security investigations are completed.
 
 ## Security Considerations
 
-All security testing will take place in a controlled environment using systems owned or explicitly authorized for testing. Sensitive credentials, private configurations, and identifying network information will not be published.
+All security simulations will be conducted in a controlled environment using systems owned or explicitly authorized for testing.
+
+Credentials, sensitive configurations, and identifying network information will not be published.
+
+## Future Development
+
+The project will continue expanding into endpoint monitoring, security event analysis, threat detection, incident response documentation, and Python-based security automation.
