@@ -23,13 +23,13 @@ This phase extends the existing Wazuh 4.14.10 deployment on Proxmox VE by enroll
 
 The Wazuh agent deployment interface was used to select a Linux installation package, assign a manager address, and specify an agent name. Wazuh generated the installation and service-start instructions for the Kali VM.
 
-![Kali agent deployment configuration](../screenshots/02-endpoint-monitoring/01-kali-agent-configuration.png)
+![Kali agent deployment configuration](screenshots/02-endpoint-monitoring/01-kali-agent-configuration.png)
 
 **Evidence:** The Linux deployment configuration was prepared for agent registration.
 
 The Kali Linux VM was used to download and install the Wazuh agent package, then enable and start the agent service with `systemctl`.
 
-![Kali VM running the Wazuh agent setup](../screenshots/02-endpoint-monitoring/06-kali-vm-agent-installation.png)
+![Kali VM running the Wazuh agent setup](screenshots/02-endpoint-monitoring/06-kali-vm-agent-installation.png)
 
 **Verification:** The terminal shows the installation commands completing and the agent service being started; Wazuh manager connectivity was verified separately in the dashboard.
 
@@ -37,7 +37,7 @@ The Kali Linux VM was used to download and install the Wazuh agent package, then
 
 After the Linux agent setup, the Wazuh Endpoints page listed `Kali1` as **Active**, running agent version **4.14.10**.
 
-![Kali agent active in Wazuh](../screenshots/02-endpoint-monitoring/02-kali-agent-active.png)
+![Kali agent active in Wazuh](screenshots/02-endpoint-monitoring/02-kali-agent-active.png)
 
 **Verification:** Wazuh recognized an active Linux agent. This establishes endpoint communication, but does not by itself verify collection of a particular security event.
 
@@ -45,7 +45,7 @@ After the Linux agent setup, the Wazuh Endpoints page listed `Kali1` as **Active
 
 A Windows 11 Pro virtual machine was configured as the second monitored endpoint. The Windows agent installation was performed using an elevated PowerShell session. The agent service was subsequently started and the terminal reported that it started successfully.
 
-![Windows agent service start](../screenshots/02-endpoint-monitoring/03-windows-agent-service-start.png)
+![Windows agent service started](screenshots/02-endpoint-monitoring/03-windows-agent-service-start.png)
 
 **Verification:** The Windows service-start command returned a success message. Agent connection status was checked separately in Wazuh.
 
@@ -53,7 +53,7 @@ A Windows 11 Pro virtual machine was configured as the second monitored endpoint
 
 The Wazuh Endpoints view showed both agent records, with `Kali1` **Active** and `Win11` initially **Pending**.
 
-![Windows agent initially pending](../screenshots/02-endpoint-monitoring/04-windows-agent-pending.png)
+![Windows agent pending](screenshots/02-endpoint-monitoring/04-windows-agent-pending.png)
 
 **Observation:** The agent had been registered, but its active connection was not yet confirmed at this stage.
 
@@ -61,7 +61,7 @@ The Wazuh Endpoints view showed both agent records, with `Kali1` **Active** and 
 
 A later Wazuh Endpoints view showed **2 Active agents, 0 Pending, and 0 Disconnected**. Both `Kali1` and `Win11` were listed with Wazuh agent version **4.14.10**.
 
-![Both agents active](../screenshots/02-endpoint-monitoring/05-both-agents-active.png)
+![Both agents active](screenshots/02-endpoint-monitoring/05-both-agents-active.png)
 
 **Verification:** Both the Kali Linux and Windows 11 agents were actively communicating with the Wazuh server.
 
